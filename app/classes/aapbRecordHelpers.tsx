@@ -329,7 +329,9 @@ export class AAPBRecords extends Component<AAPBRecordBlockProps> {
 
     this.setState({ aapbHost: window.ENV.AAPB_HOST }, async () => {
       var data
-      if (this.props.specialCollections) {
+
+      // disable for now, its just for updating the exact # recorrds found
+      if (false && this.props.specialCollections) {
         // fetch actual number of records from this special collection search
         data = await fetch(
           // this endpoint takes a bare solr query within each filter option (q, fq, etc.), NOT BLACKLIGHT URL PARAMS
