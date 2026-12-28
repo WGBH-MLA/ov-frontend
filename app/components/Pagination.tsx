@@ -3,7 +3,7 @@ import {
   HitsPerPage,
 } from 'react-instantsearch'
 
-import type { Hit } from 'instantsearch.js'
+import type { Hit } from 'react-instantsearch-core'
 
 export const Pagination = () => (
   <InstantSearchPagination

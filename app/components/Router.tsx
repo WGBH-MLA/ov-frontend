@@ -1,5 +1,5 @@
-import { history } from 'instantsearch.js/cjs/lib/routers/index.js'
-import type { UiState } from 'instantsearch.js'
+import { historyRouter } from 'react-instantsearch-core'
+import type { UiState } from 'react-instantsearch-core'
 
 type RouteState = {
   q?: string
@@ -57,7 +57,7 @@ export const routeToState = (routeState: RouteState): UiState => {
 }
 
 export const Router = (serverUrl: URL) =>
-  history({
+  historyRouter({
     getLocation() {
       if (typeof window === 'undefined') {
         return new URL(serverUrl!) as unknown as Location
