@@ -1,4 +1,4 @@
-import type { Hit as AlgoliaHit } from 'instantsearch.js'
+import type { Hit as AlgoliaHit } from 'react-instantsearch-core'
 import { ExternalLink } from 'lucide-react'
 import {
   Configure,

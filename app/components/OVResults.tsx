@@ -1,4 +1,4 @@
-import type { Hit } from 'instantsearch.js'
+import type { Hit } from 'react-instantsearch-core'
 import {
   Highlight,
   Snippet,
