@@ -26,6 +26,19 @@ updates:
   labels:
   - maintenance 🔧
   groups:
+    # Major updates
+    major:
+      update-types:
+      - major
+      patterns:
+      - react
+      - react-*
+      - '@react-*'
+      - '@types/react'
+      - '@types/react-*'
+      - vite
+      - vite-*
+      - '@vitejs/*'
     # React dependencies
     react:
       patterns:
@@ -58,12 +71,16 @@ updates:
     # Production dependencies
     production:
       dependency-type: production
+      patterns:
+      - '*'
       update-types:
       - minor
       - patch
     # Development dependencies
     dev:
       dependency-type: development
+      patterns:
+      - '*'
       update-types:
       - minor
       - patch
