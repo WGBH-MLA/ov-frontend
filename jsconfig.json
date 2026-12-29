@@ -1,9 +1,0 @@
-{
-  "include": ["**/*.js", "**/*.jsx"],
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "~/*": ["./app/*"]
-    }
-  }
-}
