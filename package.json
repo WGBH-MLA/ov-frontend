@@ -30,7 +30,6 @@
     "react-responsive-carousel": "^3.2.23",
     "react-router": "^8.5.5",
     "react-toastify": "^11.2.0",
-    "remix-sitemap": "^3.2.1",
     "searchkit": "^4.19.3"
   },
   "devDependencies": {
