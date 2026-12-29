@@ -46,8 +46,11 @@
     "vite-jsconfig-paths": "^2.0.1",
     "vite-tsconfig-paths": "^6.1.1"
   },
+  "overrides": {
+    "minimatch": "^10.2.5"
+  },
   "engines": {
-    "node": ">=21"
+    "node": ">=26"
   },
   "sideEffects": false
 }
