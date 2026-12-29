@@ -1,15 +1,7 @@
 {
-  "include": [
-    "remix.env.d.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ],
+  "include": ["**/*.ts", "**/*.tsx"],
   "compilerOptions": {
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ES2020"
-    ],
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
     "isolatedModules": true,
     "jsx": "react-jsx",
     "resolveJsonModule": true,
@@ -18,21 +10,12 @@
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "~/*": [
-        "./app/*"
-      ]
+      "~/*": ["./app/*"]
     },
-    // Remix takes care of building everything in `remix build`.
     "noEmit": true,
-    "types": [
-      "@remix-run/node",
-      "vite/client"
-    ],
+    "types": ["vite/client"],
     "skipLibCheck": true,
     "module": "ESNext",
-    "moduleResolution": "Bundler",
-  },
-  "resolve": {
-    "tsconfigPaths": true
+    "moduleResolution": "Bundler"
   }
 }
