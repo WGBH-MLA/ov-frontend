@@ -3,7 +3,6 @@ import { LoaderFunctionArgs } from 'react-router';
 import { getPreview } from '~/utils/preview'
 import { renderCollection } from '~/classes/collectionPresenter'
 import { renderExhibit } from '~/classes/exhibitPresenter'
-import type { SitemapFunction } from 'remix-sitemap'
 import { getPageBySlug } from '~/utils/fetch'
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -55,7 +54,3 @@ export default function Preview() {
     </div>
   )
 }
-
-export const sitemap: SitemapFunction = async ({ config, request }) => ({
-  exclude: true,
-})

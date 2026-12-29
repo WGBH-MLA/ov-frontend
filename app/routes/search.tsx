@@ -51,14 +51,14 @@ export default function SearchPage() {
     aapbHost,
     esUrl,
     esApiKey,
-    ovIndexName = 'wagtail__wagtailcore_page',
-    gbhSeriesIndexName = 'gbh-series',
+    ovIndexName,
+    gbhSeriesIndexName,
   }: SearchProps = useLoaderData()
 
   const sk = new Searchkit({
     connection: {
-      host: esUrl,
-      apiKey: esApiKey,
+      host: `${esUrl}?ignore_unavailable=true`,
+      apiKey: esApiKey
     },
     search_settings,
   })

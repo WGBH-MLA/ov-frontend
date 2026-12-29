@@ -1,56 +1,92 @@
 version: 2
 updates:
-  # GitHub Actions
-  - package-ecosystem: github-actions
-    directory: .github/workflows
-    schedule:
-      interval: weekly
-      day: wednesday
-      time: '06:00'
-      timezone: US/Eastern
-    commit-message:
-      prefix: ⬆
-    labels:
-      - maintenance 🔧
+# GitHub Actions
+- package-ecosystem: github-actions
+  directory: .github/workflows
+  schedule:
+    interval: weekly
+    day: wednesday
+    time: '06:00'
+    timezone: US/Eastern
+  commit-message:
+    prefix: ⬆
+  labels:
+  - maintenance 🔧
 
-  # NPM
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-      day: wednesday
-      time: '06:00'
-      timezone: US/Eastern
-    commit-message:
-      prefix: ⬆
-    labels:
-      - maintenance 🔧
-    groups:
-      # Group production dependencies together
-      # Combine all minor and patch updates into one PR
-      # Ignore all Remix / React dependencies: they are updated separately
-      production-dependencies:
-        dependency-type: production
-        exclude-patterns:
-          - '@remix-run/*'
-          - react*
-        update-types:
-          - minor
-          - patch
-      # Group development dependencies together
-      development-dependencies:
-        dependency-type: development
-        exclude-patterns:
-          - '@remix-run/*'
-          - react*
-        update-types:
-          - minor
-          - patch
-      # Group Remix dependencies together
-      remix-dependencies:
-        patterns:
-          - '@remix-run/*'
-      # React dependencies
-      react-dependencies:
-        patterns:
-          - react*
+# NPM
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+    day: wednesday
+    time: '06:00'
+    timezone: US/Eastern
+  commit-message:
+    prefix: ⬆
+  labels:
+  - maintenance 🔧
+  groups:
+    # Major updates
+    major:
+      applies-to: version-updates
+      update-types:
+      - major
+      patterns:
+      - react
+      - react-*
+      - '@react-*'
+      - '@types/react'
+      - '@types/react-*'
+      - vite
+      - vite-*
+      - '@vitejs/*'
+    # React dependencies
+    react:
+      patterns:
+      - react
+      - react-*
+      - '@react-*'
+      - '@types/react'
+      - '@types/react-*'
+      update-types:
+      - minor
+      - patch
+    # Search dependencies
+    search:
+      patterns:
+      - instantsearch.css
+      - searchkit
+      - '@searchkit/*'
+      update-types:
+      - minor
+      - patch
+    # Vite dependencies
+    vite:
+      patterns:
+      - vite
+      - vite-*
+      - '@vitejs/*'
+      update-types:
+      - minor
+      - patch
+    # Security updates
+    security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+    # Production dependencies
+    production:
+      dependency-type: production
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    # Development dependencies
+    dev:
+      dependency-type: development
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch

@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "remix-app-template-js",
+  "name": "ov-frontend",
   "description": "",
   "license": "",
   "type": "module",
@@ -10,45 +10,40 @@
     "start": "react-router-serve ./build/server/index.js"
   },
   "dependencies": {
-    "@emotion/styled": "^11.14.1",
-    "@fontsource/red-hat-display": "^5.2.8",
-    "@fontsource/red-hat-text": "^5.2.8",
-    "@radix-ui/react-toast": "^1.2.15",
-    "@react-router/node": "^7.8.1",
-    "@react-router/serve": "^7.8.1",
-    "@searchkit/instantsearch-client": "^4.14.1",
-    "@vitejs/plugin-legacy": "^7.2.1",
-    "@vitejs/plugin-react": "^5.1.4",
-    "html-entities": "^2.5.3",
-    "instantsearch.css": "^8.10.0",
-    "isbot": "^5",
-    "lucide-react": "^0.563.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-instantsearch": "^7.23.2",
-    "react-instantsearch-core": "^7.11.2",
+    "@fontsource/red-hat-display": "^6.0.0",
+    "@fontsource/red-hat-text": "^6.0.0",
+    "@react-router/node": "^8.5.5",
+    "@react-router/serve": "^8.5.5",
+    "@searchkit/instantsearch-client": "^4.16.0",
+    "@vitejs/plugin-legacy": "^8.2.7",
+    "html-entities": "^2.6.3",
+    "instantsearch.css": "^9.0.1",
+    "isbot": "^5.2.10",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-instantsearch": "^8.0.1",
+    "react-instantsearch-core": "^8.0.1",
     "react-responsive-carousel": "^3.2.23",
-    "react-router": "^7.8.1",
-    "react-toastify": "^11.0.3",
-    "remix-sitemap": "^3.2.1",
-    "searchkit": "^4.15.0"
+    "react-router": "^8.5.5",
+    "react-toastify": "^11.2.0",
+    "searchkit": "^4.19.3"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.13.0",
-    "@react-router/fs-routes": "^7.13.0",
-    "@types/react": "^19.1.10",
-    "@types/react-dom": "^19.1.7",
-    "autoprefixer": "^10.4.24",
-    "esbuild-plugin-css-modules": "^0.3.0",
+    "@react-router/dev": "^8.5.5",
+    "@react-router/fs-routes": "^8.5.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
     "postcss": "^8.5.6",
-    "postcss-cli": "^11.0.1",
-    "postcss-import": "^16.1.1",
-    "vite": "^7.3.1",
-    "vite-jsconfig-paths": "^2.0.1",
-    "vite-tsconfig-paths": "^6.1.0"
+    "postcss-import": "^17.0.1",
+    "vite": "^8.4.6"
+  },
+  "overrides": {
+    "minimatch": "^10.2.5"
   },
   "engines": {
-    "node": ">=21"
+    "node": ">=26"
   },
   "sideEffects": false
 }

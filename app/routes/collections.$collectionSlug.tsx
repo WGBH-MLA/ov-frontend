@@ -3,7 +3,6 @@ import type { LoaderFunction, MetaFunction, LoaderFunctionArgs } from 'react-rou
 import { getPageBySlug } from '~/utils/fetch'
 import { renderCollection } from '~/classes/collectionPresenter'
 import { ErrorBoundary } from './exhibits.$exhibitSlug'
-import type { SitemapFunction } from 'remix-sitemap'
 import { extractMeta } from '~/classes/meta'
 
 export const loader: LoaderFunction = async ({
@@ -43,19 +42,3 @@ export default function Collection() {
 }
 
 export { ErrorBoundary }
-
-export const sitemap: SitemapFunction = async ({ config, request }) => {
-  const collections = await fetch(
-    process.env.OV_API_URL + '/api/v2/collections/'
-  ).then(res => {
-    return res.json()
-  })
-  return collections.items.map(collection => {
-    return {
-      loc: `/collections/${collection.meta.slug}`,
-      priority: 0.8,
-      lastmod: collection.meta.last_published_at,
-      changefreq: 'monthly',
-    }
-  })
-}

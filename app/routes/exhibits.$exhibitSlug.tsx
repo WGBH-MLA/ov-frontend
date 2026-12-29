@@ -2,7 +2,6 @@ import { useLoaderData, useRouteError, isRouteErrorResponse } from 'react-router
 import type { LoaderFunction, MetaFunction, LoaderFunctionArgs } from 'react-router';
 import { getPageBySlug } from '~/utils/fetch'
 import { renderExhibit } from '~/classes/exhibitPresenter'
-import type { SitemapFunction } from 'remix-sitemap'
 import { extractMeta } from '~/classes/meta'
 import type { Exhibit } from '~/types/openvault'
 
@@ -61,21 +60,4 @@ export function ErrorBoundary() {
       </div>
     )
   }
-}
-
-export const sitemap: SitemapFunction = async ({ config, request }) => {
-  const exhibits = await fetch(
-    process.env.OV_API_URL + '/api/v2/exhibits/'
-  ).then((res) => {
-    return res.json()
-  })
-  return exhibits.items.map((exhibit: Exhibit, index: number) => {
-    return {
-      key: index,
-      loc: `/exhibits/${exhibit.meta.slug}`,
-      priority: 0.8,
-      lastmod: exhibit.meta.last_published_at,
-      changefreq: 'monthly',
-    }
-  })
 }
