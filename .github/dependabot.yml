@@ -28,6 +28,7 @@ updates:
   groups:
     # Major updates
     major:
+      applies-to: version-updates
       update-types:
       - major
       patterns:
@@ -68,6 +69,11 @@ updates:
       update-types:
       - minor
       - patch
+    # Security updates
+    security:
+      applies-to: security-updates
+      patterns:
+      - '*'
     # Production dependencies
     production:
       dependency-type: production
